@@ -1,0 +1,4 @@
+# Parámetros de arranque de partida - Práctica 5
+vidasIniciales=3
+asteroidesIniciales=4
+municionAmetralladora=120
