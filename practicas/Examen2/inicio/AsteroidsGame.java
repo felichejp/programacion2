@@ -44,7 +44,7 @@ public final class AsteroidsGame extends Game {
     private boolean recordRegistrado;
 
     private int rachaSinDano = 0;
-
+    private int multiplicador = 1;
 
     public AsteroidsGame() {
         super("Asteroids 2D - Practica 6", 800, 600);
@@ -96,9 +96,6 @@ public final class AsteroidsGame extends Game {
 
     @Override
     public void update() {
-
-
-        int multiplicador = Math.min(4, 1 + (rachaSinDano / 3));
         if (input().isKeyPressed(Key.ESCAPE)) {
             if (generador != null) {
                 generador.detener();
@@ -165,12 +162,14 @@ public final class AsteroidsGame extends Game {
         if (!nave.tieneEscudo()) {
             for (Asteroide a : asteroides) {
                 if (Collision.overlaps(nave.circulo(), a.circulo())) {
-                    nave.recibirImpacto();
-                    rachaSinDano = 0;
+                    if (nave.recibirImpacto()) {
+                        rachaSinDano = 0;
+                    }
                     break;
                 }
             }
         }
+        this.multiplicador = Math.min(4, 1 + (rachaSinDano / 3));
 
         List<Asteroide> nuevosFragmentos = new ArrayList<>();
         Iterator<Disparo> itD = disparos.iterator();
@@ -182,7 +181,7 @@ public final class AsteroidsGame extends Game {
                 if (Collision.overlaps(d.circulo(), a.circulo())) {
                     itD.remove();
                     itA.remove();
-                    puntos += a.tamano().puntos()*multiplicador;
+                    puntos += a.tamano().puntos() * multiplicador;
                     asteroidesDestruidos++;
                     rachaSinDano++;
                     nuevosFragmentos.addAll(a.dividirPorImpacto(d, spritesAsteroide));
@@ -225,8 +224,11 @@ public final class AsteroidsGame extends Game {
 
         canvas.setColor(Color.WHITE);
         canvas.drawText(
-                String.format("PUNTOS: %d | VIDAS: %d | MUNICION: %d | OLEADA: %d | PRECISION: %.1f%% | COMBO: x%d | RACHA: %d",
-                        puntos, nave.vidas(), nave.municionEspecial(), oleada, ranking.topOrdenadoPor(RegistroPuntuacion.POR_EFICIENCIA,5).get(0), rachaSinDano), 16, 28, 16);
+                String.format("PUNTOS: %d | VIDAS: %d | MUNICION: %d | OLEADA: %d | COMBO: x%d",
+                        puntos, nave.vidas(), nave.municionEspecial(), oleada,
+                        this.multiplicador),
+                16, 28, 16);
+
 
         String resumen = FormateadorMarcador.formatearResumen(
                 Locale.US, CALLSIGN_JUGADOR, puntos, calcularPrecision());
@@ -237,7 +239,8 @@ public final class AsteroidsGame extends Game {
         if (nave.vidas() <= 0) {
             canvas.setColor(Color.YELLOW);
             canvas.drawText("GAME OVER - TOP RANKING:", 260, 220, 22);
-            List<RegistroPuntuacion> mejores = ranking.top(5);
+            List<RegistroPuntuacion> mejores =
+                    ranking.topOrdenadoPor(RegistroPuntuacion.POR_EFICIENCIA, 5);
             for (int i = 0; i < mejores.size(); i++) {
                 canvas.drawText((i + 1) + ". " + mejores.get(i), 260, 260 + i * 28, 16);
             }

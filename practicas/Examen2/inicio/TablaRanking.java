@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Tabla de récords (Ranking) que mantiene los registros ordenados (Sesión 20).
@@ -87,13 +88,14 @@ public final class TablaRanking {
     }
 
     public int buscarPorCallsign(String callsignBuscado) {
-        
-        for (int i = 0; i < registros.size(); i++) {
-            if (registros.get(i).callsign().equals(callsignBuscado)) {
-                return i;
-            }
-        }
-        return -1;
+        Comparator<RegistroPuntuacion> porCallsignNormalizado =
+                Comparator.comparing(registro -> registro.callsign().toUpperCase(Locale.ROOT));
+        List<RegistroPuntuacion> copia = new ArrayList<>(registros);
+        Collections.sort(copia, porCallsignNormalizado);
+
+        RegistroPuntuacion buscado = new RegistroPuntuacion(
+                callsignBuscado.toUpperCase(Locale.ROOT), 0, 0);
+        return Collections.binarySearch(copia, buscado, porCallsignNormalizado);
     }
 
 
