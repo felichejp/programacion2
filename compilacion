@@ -1,0 +1,2 @@
+javac -cp ".;gamelab-1.0.1.jar" -d bin inicio/*.java
+java -cp "bin;gamelab-1.0.1.jar;resources" inicio.InitTestPractica04
