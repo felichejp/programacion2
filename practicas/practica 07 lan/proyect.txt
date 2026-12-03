@@ -1,0 +1,18 @@
+hacer un jueguito
+
+- mismo motor de dibujo y movimiento
+- juego basico con movimiento constante (fondo en movimiento u objetos en movimiento)
+
+- almacenar de manera persistente el estado. poner en pausa
+
+- que tenga pruevas, minimo 30 pruevas
+
+
+- teclado
+- se mueva solo
+
+- uso de hilos (para usar sincronizacion) 
+
+
+
+Entrega ----- ???

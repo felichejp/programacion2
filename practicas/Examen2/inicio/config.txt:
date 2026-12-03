@@ -1,0 +1,4 @@
+# Configuración inicial de Asteroids
+vidasIniciales=6
+asteroidesIniciales=4
+municionAmetralladora=120

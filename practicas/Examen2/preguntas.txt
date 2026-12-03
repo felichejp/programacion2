@@ -1,0 +1,6 @@
+1. se usa .remove() con Iterator dado que como es una lista que se esta leyendo parametro a parametro en for-each, al usar list.remove(elemento), no sabe cual borrar, ademas nu es buena practica modificar una lista en ejecucion, Iterator en cambio si tiene la manera de poder borrai un elemento conoce cual es y no solo dejar el "hueco"
+
+
+2. se utiliza locale ya que indicar como se deben mostar los tipos de datos de cada pais, y no tener que procesarlos con cogico para cada pais expesifico, se llama Locale para tener el formato y con string hacer otro arreglo sin Locale estriamos pasando los datos asi silvestres
+
+el cambio esta que en usando Germany la separacion de miles es opuesta al de US las comas en us 1,200 y en el otro 1.200, es la presentacion del numero
