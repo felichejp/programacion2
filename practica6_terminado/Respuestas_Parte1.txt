@@ -1,0 +1,32 @@
+Evaluacion final - Parte 1
+
+1. Genéricos con cota superior: <T extends PowerUp>
+
+En ContenedorPowerUps.java, la declaracion <T extends PowerUp> limita T a PowerUp
+o a una clase que herede de PowerUp. Esto evita que se agreguen objetos de tipos
+que no son power-ups y permite usar sus metodos sin conversiones de tipo.
+
+Por ejemplo, dentro de ContenedorPowerUps se llaman item.update(), item.expirado(),
+item.draw(canvas), item.circulo() e item.aplicarA(nave). Si se quitara la cota,
+el compilador no sabria que T tiene esos metodos y esas llamadas dejarian de
+compilar. La cota tambien ayuda a detectar tipos incorrectos antes de ejecutar
+el programa.
+
+2. Expresion regular: ^[A-Z]{3}-\d{2}$
+
+En ValidadorPiloto.java, CALLSIGN guarda esta expresion como un Pattern
+precompilado. Sus partes significan:
+
+- ^: el texto debe empezar aqui.
+- [A-Z]{3}: exactamente tres letras mayusculas de la A a la Z.
+- -: un guion.
+- \d{2}: exactamente dos digitos.
+- $: el texto debe terminar aqui.
+
+Por eso acepta indicativos como FOX-07 o ACE-99, pero rechaza texto extra,
+letras minusculas o una cantidad distinta de letras o digitos. El metodo
+esCallsignValido comprueba el texto con CALLSIGN.matcher(texto).matches().
+
+Conviene guardar la expresion en una constante private static final Pattern
+porque se compila una sola vez y se reutiliza. Asi se evita recompilarla cada vez
+que se valida un callsign y la regla queda centralizada en un solo lugar.
