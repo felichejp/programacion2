@@ -1,0 +1,4 @@
+# Configuración inicial de Asteroids (RETO PARA CASA - Práctica 5)
+vidasIniciales=3
+asteroidesIniciales=4
+municionAmetralladora=120
