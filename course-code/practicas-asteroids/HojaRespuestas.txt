@@ -1,0 +1,12 @@
+Parte 1. Repuestas
+
+1.  El metodo logra este comportamiento ya que va recorriendo T, que es un tipo de la
+    clase PowerUp entonces siempre tendran los atributos de está y cada clase por ejemplo,
+    Ametralladora hereda esto y como existe AplicarA() esto es diferente y es lo que hace
+    que sean diferentes los power-ups.
+    Si se agrega un tercer tipo de power-up, en ContenedorPowerUps no tendría que cambiar nada
+    solo crear la nueva subclase de PowerUp.
+
+2. Porque al hacer clear la lista se vaciaria entonces necesitamos de una copia. 
+    El problema seria que sin synchronized los hilos no esperarian a que otro termine y ocurre la condicion
+    de carrera, y nuestra lista no soporta que se tengan varios accesos a ella.

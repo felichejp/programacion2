@@ -1,0 +1,9 @@
+# Compilar todo el proyecto (ejecutar desde practica06/)
+mkdir -p /tmp/p06-tdd
+javac -cp "target/gamelab-1.0.1.jar" -d /tmp/p06-tdd inicio/*.java
+
+java -cp "target/gamelab-1.0.1.jar:/tmp/p06-tdd:resources" inicio.InitTestPractica06
+
+# Ejecutar ventana de juego:
+java -cp "target/gamelab-1.0.1.jar:/tmp/p06-tdd:resources" inicio.AsteroidsGame
+
