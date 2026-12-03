@@ -1,0 +1,33 @@
+pregunta1:Genéricos con cota superior ( <T extends PowerUp> ): Revisa ContenedorPowerUps.java . Explica qué ventaja
+ofrece la cota superior <T extends PowerUp> frente a declarar ContenedorPowerUps<T> sin límite, y menciona al
+menos dos llamadas a métodos dentro de ContenedorPowerUps que dejarían de compilar si se quitara
+extends PowerUp .
+
+respeusta: la cota extends PowerUp garantiza que T sea PowerUp o una subclases 
+
+ Así el contenedor puede trabajar con distintos tipos de power-up y, a la vez, usar con seguridad la interfaz común definida por PowerUp.
+
+Sin esa cota, T sería un tipo genérico sin restricciones y el compilador solo podría asumir que tiene los métodos de Object. Por eso dejarían de compilar, entre otras, estas llamadas de ContenedorPowerUps.java:
+item.update() y item.expirado() en updateAll().
+item.draw(canvas) en drawAll().
+item.circulo() e item.aplicarA(nave) en recolectarColisiones().
+
+
+------------------------------------------------------------------------
+pregunta 2: Expresiones regulares ( Pattern y Matcher ): Revisa ValidadorPiloto.java . Explica pieza por pieza qué valida
+la expresión regular ^[A-Z]{3}-\d{2}$ (incluyendo ^ , $ , [A-Z]{3} y \d{2} ), y justifica por qué conviene
+precompilarla en una constante private static final Pattern en lugar de usar texto.matches(...)
+repetidamente. 
+
+
+respuesta: En ValidadorPiloto.java, el patrón ^[A-Z]{3}-\d{2}$ se interpreta así:
+
+^: inicio del texto.
+[A-Z]{3}: exactamente tres letras mayúsculas de la A a la Z.
+-: un guion literal.
+\d{2}: exactamente dos dígitos.
+$: fin del texto.
+Por tanto, valida un callsign con forma de tres mayúsculas, guion y dos dígitos, sin caracteres adicionales. En el código Java, la barra invertida se escribe doble en la cadena: "^[A-Z]{3}-\\d{2}$".
+
+Conviene compilar el patrón una sola vez como private static final Pattern: se reutiliza sin volver a compilar la expresión en cada validación. En cambio, texto.matches(...) compila el patrón cada vez que se invoca. 
+Pattern puede compartirse; cada validación crea su propio Matcher, que mantiene el estado de esa búsqueda.
