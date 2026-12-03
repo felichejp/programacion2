@@ -36,6 +36,12 @@ public final class Nave extends EntidadMovil {
     private int municionEspecial;
     private int enfriamientoDisparo;
 
+    // Valores configurables (por defecto, los mismos de las constantes)
+    private int municionPorCaja = CajaAmetralladora.MUNICION_OTORGADA;
+    private int duracionEscudo = DURACION_ESCUDO;
+    private int vidasMaximas = VIDAS_MAX;
+    private int cadenciaAmetralladora = CADENCIA_AMETRALLADORA;
+
     public Nave(double x, double y, GameImage sprite) {
         super(x, y);
         this.sprite = sprite;
@@ -44,6 +50,34 @@ public final class Nave extends EntidadMovil {
     public void fijarInput(Input input) {
         this.input = input;
     }
+
+    // ---------- Configuración ----------
+
+    public void fijarVidasIniciales(int cantidad) {
+        vidas = Math.max(1, cantidad);
+    }
+
+    public void fijarMunicionPorCaja(int municion) {
+        municionPorCaja = Math.max(1, municion);
+    }
+
+    public void fijarDuracionEscudo(int frames) {
+        duracionEscudo = Math.max(1, frames);
+    }
+
+    public void fijarVidasMaximas(int maximo) {
+        vidasMaximas = Math.max(1, maximo);
+    }
+
+    public void fijarCadenciaAmetralladora(int frames) {
+        cadenciaAmetralladora = Math.max(1, frames);
+    }
+
+    public int municionPorCaja() {
+        return municionPorCaja;
+    }
+
+    // ---------- Estado ----------
 
     public double anguloGrados() {
         return anguloGrados;
@@ -77,9 +111,11 @@ public final class Nave extends EntidadMovil {
         return new Circle(x(), y(), RADIO);
     }
 
-    /** +1 vida, sin pasar de VIDAS_MAX. */
+    /** +1 vida, sin pasar del máximo configurado. */
     public void ganarVida() {
-        vidas = Math.min(VIDAS_MAX, vidas + 1);
+        if (vidas < vidasMaximas) {
+            vidas++;
+        }
     }
 
     /** Otorga 'disparos' balas de ametralladora y reinicia el enfriamiento. */
@@ -99,7 +135,7 @@ public final class Nave extends EntidadMovil {
         fijarVelocidad(0.0, 0.0);
         velocidadAngular = 0.0;
         anguloGrados = 0.0;
-        framesEscudo = DURACION_ESCUDO;
+        framesEscudo = duracionEscudo;
         return true;
     }
 
@@ -150,7 +186,7 @@ public final class Nave extends EntidadMovil {
         if (municionEspecial > 0) {
             if (mantieneEspacio && enfriamientoDisparo <= 0) {
                 municionEspecial--;
-                enfriamientoDisparo = CADENCIA_AMETRALLADORA;
+                enfriamientoDisparo = cadenciaAmetralladora;
                 return crearDisparo(RADIO_DISPARO_AMETRALLADORA, spriteAmetralladora);
             }
             return null;

@@ -1,0 +1,7 @@
+# Configuración inicial de Asteroids
+vidasIniciales=3
+asteroidesIniciales=4
+municionAmetralladora=120
+duracionEscudo=300
+vidasMaximas=8
+cadenciaAmetralladora=3

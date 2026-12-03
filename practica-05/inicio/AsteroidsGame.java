@@ -6,29 +6,28 @@ import gamelab.graphics.Color;
 import gamelab.graphics.GameCanvas;
 import gamelab.graphics.GameImage;
 import gamelab.input.Key;
-import java.io.IOException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
- * Práctica 5 (Sesiones 20, 22 y 23): Puntuación diferencial (20/50/100), TablaRanking con
- * Comparable/Comparator y persistencia CSV de récords con try-con-recursos.
+ * Práctica 6 (Sesiones 24–26): Locale, Expresiones Regulares,
+ * hilo productor de PowerUps y BuzonEspacial sincronizado.
  */
 public final class AsteroidsGame extends Game {
 
-    private static final Path ARCHIVO_RECORDS = Path.of("records.csv");
+    private static final String CALLSIGN_JUGADOR = "JUG-01";
 
     private final CargadorDeSprites cargador = new CargadorDeSprites();
     private final List<Disparo> disparos = new ArrayList<>();
     private final List<Asteroide> asteroides = new ArrayList<>();
     private final ContenedorPowerUps<PowerUp> powerUps = new ContenedorPowerUps<>();
     private final Map<TamanoAsteroide, GameImage> spritesAsteroide = new EnumMap<>(TamanoAsteroide.class);
-    private final RepositorioRankingArchivo repositorioRanking = new RepositorioRankingArchivo();
-    private TablaRanking ranking = new TablaRanking();
+    private final TablaRanking ranking = new TablaRanking();
+    private final BuzonEspacial buzon = new BuzonEspacial();
 
     private GameImage fondo;
     private GameImage spriteDisparo;
@@ -36,14 +35,16 @@ public final class AsteroidsGame extends Game {
     private GameImage spriteEstrella;
     private GameImage spriteArmaEspecial;
     private Nave nave;
+    private GeneradorPowerUps generador;
+    private Thread hiloGenerador;
     private int puntos;
     private int asteroidesDestruidos;
+    private int disparosRealizados;
     private int oleada = 1;
-    private int framesSinAmetralladora;
     private boolean recordRegistrado;
 
     public AsteroidsGame() {
-        super("Asteroids 2D - Practica 5", 800, 600);
+        super("Asteroids 2D - Practica 6", 800, 600);
     }
 
     @Override
@@ -63,24 +64,29 @@ public final class AsteroidsGame extends Game {
         spritesAsteroide.put(TamanoAsteroide.PEQUENO,
                 cargador.cargarEsencial("/sprites/asteroide-pequeno.png", "asteroide pequeno"));
 
-        try {
-            ranking = repositorioRanking.cargar(ARCHIVO_RECORDS);
-        } catch (IOException e) {
-            ranking = new TablaRanking();
-        }
-        if (ranking.top(1).isEmpty()) {
-            ranking.registrar(new RegistroPuntuacion("ACE-01", 600, 12));
-            ranking.registrar(new RegistroPuntuacion("NEO-02", 350, 7));
-        }
+        ranking.registrar(new RegistroPuntuacion("ACE-01", 600, 12));
+        ranking.registrar(new RegistroPuntuacion("NEO-02", 350, 7));
 
         nave = new Nave(EntidadMovil.ANCHO / 2.0, EntidadMovil.ALTO / 2.0, spriteNave);
         nave.fijarInput(input());
         iniciarOleada(oleada);
+
+        generador = new GeneradorPowerUps(buzon, spriteEstrella, spriteArmaEspecial, 4000L);
+        hiloGenerador = new Thread(generador, "generador-powerups");
+        hiloGenerador.setDaemon(true);
+        hiloGenerador.start();
     }
 
     private void iniciarOleada(int numeroOleada) {
-        asteroides.addAll(Asteroide.crearOleada(
-                numeroOleada, spritesAsteroide.get(TamanoAsteroide.GRANDE)));
+        int cantidad = 2 + numeroOleada;
+        for (int i = 0; i < cantidad; i++) {
+            double x = (i % 2 == 0) ? 100.0 + i * 40.0 : 700.0 - i * 40.0;
+            double y = 90.0 + (i * 110.0) % 420.0;
+            double vx = (i % 2 == 0 ? 1.4 : -1.4);
+            double vy = (i % 3 == 0 ? 1.2 : -1.1);
+            asteroides.add(new Asteroide(x, y, vx, vy, TamanoAsteroide.GRANDE,
+                    spritesAsteroide.get(TamanoAsteroide.GRANDE)));
+        }
         powerUps.agregar(new EstrellaVida(220, 300, spriteEstrella));
         powerUps.agregar(new CajaAmetralladora(580, 300, spriteArmaEspecial));
     }
@@ -88,16 +94,25 @@ public final class AsteroidsGame extends Game {
     @Override
     public void update() {
         if (input().isKeyPressed(Key.ESCAPE)) {
+            if (generador != null) {
+                generador.detener();
+            }
             stop();
             return;
         }
+        for (PowerUp recibido : buzon.extraerPendientes()) {
+            powerUps.agregar(recibido);
+        }
+
         if (nave.vidas() <= 0) {
             if (!recordRegistrado) {
-                ranking.registrar(new RegistroPuntuacion("JUG-01", puntos, asteroidesDestruidos));
-                try {
-                    repositorioRanking.guardar(ARCHIVO_RECORDS, ranking);
-                } catch (IOException ignored) {
+                if (generador != null) {
+                    generador.detener();
                 }
+                String callsign = ValidadorPiloto.esCallsignValido(CALLSIGN_JUGADOR)
+                        ? CALLSIGN_JUGADOR
+                        : "JUG-01";
+                ranking.registrar(new RegistroPuntuacion(callsign, puntos, asteroidesDestruidos));
                 recordRegistrado = true;
             }
             return;
@@ -111,12 +126,11 @@ public final class AsteroidsGame extends Game {
                 spriteDisparoAmetralladora);
         if (nuevo != null) {
             disparos.add(nuevo);
+            disparosRealizados++;
         }
 
         powerUps.updateAll();
         powerUps.recolectarColisiones(nave);
-        framesSinAmetralladora = CajaAmetralladora.actualizarReaparicion(
-                framesSinAmetralladora, nave, powerUps, 580, 300, spriteArmaEspecial);
 
         Iterator<Disparo> itDisparo = disparos.iterator();
         while (itDisparo.hasNext()) {
@@ -169,13 +183,17 @@ public final class AsteroidsGame extends Game {
         }
         asteroides.addAll(nuevosFragmentos);
 
-        int nuevaOleada = Asteroide.avanzarOleadaSiVacia(
-                oleada, asteroides, spritesAsteroide.get(TamanoAsteroide.GRANDE));
-        if (nuevaOleada > oleada) {
-            oleada = nuevaOleada;
-            powerUps.agregar(new EstrellaVida(220, 300, spriteEstrella));
-            powerUps.agregar(new CajaAmetralladora(580, 300, spriteArmaEspecial));
+        if (asteroides.isEmpty()) {
+            oleada++;
+            iniciarOleada(oleada);
         }
+    }
+
+    private double calcularPrecision() {
+        if (disparosRealizados <= 0) {
+            return 0.0;
+        }
+        return Math.min(100.0, (asteroidesDestruidos * 100.0) / disparosRealizados);
     }
 
     @Override
@@ -201,6 +219,12 @@ public final class AsteroidsGame extends Game {
                 String.format("PUNTOS: %d | VIDAS: %d | MUNICION: %d | OLEADA: %d",
                         puntos, nave.vidas(), nave.municionEspecial(), oleada),
                 16, 28, 16);
+
+        String resumen = FormateadorMarcador.formatearResumen(
+                Locale.US, CALLSIGN_JUGADOR, puntos, calcularPrecision());
+        if (resumen != null && !resumen.isBlank()) {
+            canvas.drawText(resumen, 16, 50, 14);
+        }
 
         if (nave.vidas() <= 0) {
             canvas.setColor(Color.YELLOW);

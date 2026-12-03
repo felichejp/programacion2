@@ -1,22 +1,23 @@
 package inicio;
 
-import java.util.Random;
 import gamelab.geometry.Circle;
 import gamelab.graphics.GameCanvas;
 import gamelab.graphics.GameImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * Asteroide con tamaño, masa y división angular al ser impactado por un disparo.
  */
 public final class Asteroide extends EntidadMovil {
 
+    private static final Random AZAR = new Random();
+
     private final TamanoAsteroide tamano;
     private final GameImage sprite;
     private double anguloVisual;
-    private static final Random AZAR = new Random();
 
     public Asteroide(
             double x,
@@ -47,12 +48,8 @@ public final class Asteroide extends EntidadMovil {
     }
 
     /**
-     * Paso 4: Genera la oleada inicial de asteroides de tamaño GRANDE para poblar el juego.
-     * Requisitos:
-     * - Generar exactamente 'cantidad' asteroides de tamaño GRANDE.
-     * - Cada asteroide debe nacer a una distancia segura del centro (400, 300) donde inicia la nave
-     *   (al menos a 150 px de distancia).
-     * - Cada asteroide debe tener una velocidad inicial no nula.
+     * Genera la oleada inicial de asteroides GRANDE en zonas seguras
+     * (al menos a 150 px del centro) y con velocidad no nula.
      */
     public static List<Asteroide> crearOleadaInicial(int cantidad, Map<TamanoAsteroide, GameImage> sprites) {
         List<Asteroide> oleada = new ArrayList<>();
@@ -62,12 +59,11 @@ public final class Asteroide extends EntidadMovil {
             double x = AZAR.nextDouble() * ANCHO;
             double y = AZAR.nextDouble() * ALTO;
 
-            // Zona segura: al menos 150 px del centro donde inicia la nave
             if (Math.hypot(x - ANCHO / 2.0, y - ALTO / 2.0) < 150.0) {
                 continue;
             }
 
-            double rapidez = 0.6 + AZAR.nextDouble() * 1.2;   // siempre > 0
+            double rapidez = 0.6 + AZAR.nextDouble() * 1.2;
             double angulo = AZAR.nextDouble() * 360.0;
             double[] v = FisicaEspacial.velocidadEnAngulo(rapidez, angulo);
 
@@ -77,10 +73,8 @@ public final class Asteroide extends EntidadMovil {
     }
 
     /**
-     * Paso 5 y 6: Divide el asteroide según el ángulo de avance del disparo:
-     * - GRANDE -> 3 MEDIANO en +45, +180 y -45 grados.
-     * - MEDIANO -> 2 PEQUENO en +60 y -60 grados.
-     * - PEQUENO -> lista vacía (se destruye por completo).
+     * Divide el asteroide según el ángulo de avance del disparo.
+     * PEQUENO -> lista vacía (se destruye por completo).
      */
     public List<Asteroide> dividirPorImpacto(Disparo disparo, Map<TamanoAsteroide, GameImage> sprites) {
         TamanoAsteroide hijo = tamano.siguienteTamano();
@@ -109,25 +103,32 @@ public final class Asteroide extends EntidadMovil {
         return fragmentos;
     }
 
-    /** Genera 2 + oleada asteroides GRANDE en zonas seguras. */
-    public static List<Asteroide> crearOleada(int oleada, GameImage spriteGrande) {
-        List<Asteroide> lista = new ArrayList<>();
-        int cantidad = 2 + oleada;
-        while (lista.size() < cantidad) {
-            double x = AZAR.nextDouble() * ANCHO;
-            double y = AZAR.nextDouble() * ALTO;
-            if (Math.hypot(x - ANCHO / 2.0, y - ALTO / 2.0) < 150.0) {
-                continue;
-            }
-            double[] v = FisicaEspacial.velocidadEnAngulo(
-                    0.6 + AZAR.nextDouble() * 1.2, AZAR.nextDouble() * 360.0);
-            lista.add(new Asteroide(x, y, v[0], v[1], TamanoAsteroide.GRANDE, spriteGrande));
-        }
-        return lista;
+    /** Crea los (2 + numeroOleada) asteroides GRANDES de una oleada. */
+    public static List<Asteroide> crearOleada(int numeroOleada, GameImage spriteGrande) {
+        return crearOleadaConCantidad(2 + Math.max(1, numeroOleada), spriteGrande);
     }
 
+    /** Crea exactamente 'cantidad' asteroides GRANDES (usado por la configuración). */
+    public static List<Asteroide> crearOleadaConCantidad(int cantidad, GameImage spriteGrande) {
+        List<Asteroide> generados = new ArrayList<>();
+        for (int i = 0; i < cantidad; i++) {
+            double x = (i % 2 == 0) ? 100.0 + i * 40.0 : 700.0 - i * 40.0;
+            double y = 90.0 + (i * 110.0) % 420.0;
+            double vx = (i % 2 == 0 ? 1.4 : -1.4);
+            double vy = (i % 3 == 0 ? 1.2 : -1.1);
+            generados.add(new Asteroide(x, y, vx, vy, TamanoAsteroide.GRANDE, spriteGrande));
+        }
+        return generados;
+    }
+
+    /**
+     * Si la lista está vacía, avanza a la siguiente oleada, agrega los nuevos asteroides
+     * y devuelve el nuevo número de oleada. Si aún quedan asteroides, devuelve oleadaActual.
+     */
     public static int avanzarOleadaSiVacia(
-        int oleadaActual, List<Asteroide> asteroides, GameImage spriteGrande) {
+            int oleadaActual,
+            List<Asteroide> asteroides,
+            GameImage spriteGrande) {
         if (!asteroides.isEmpty()) {
             return oleadaActual;
         }
@@ -142,7 +143,6 @@ public final class Asteroide extends EntidadMovil {
         envolverEnPantalla(radio());
         anguloVisual = FisicaEspacial.normalizarAngulo(anguloVisual + 0.8);
     }
-    
 
     @Override
     public void draw(GameCanvas canvas) {

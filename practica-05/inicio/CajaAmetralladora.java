@@ -44,8 +44,6 @@ public final class CajaAmetralladora extends PowerUp {
 
     @Override
     public void aplicarA(Nave nave) {
-        nave.equiparAmetralladora(MUNICION_OTORGADA);
-    }
-
-    
+        nave.equiparAmetralladora(nave.municionPorCaja());
+    }   
 }
