@@ -1,0 +1,3 @@
+# Configuración inicial para demostración de Asteroids 2D
+vidasIniciales=feliche
+asteroidesIniciales=5
