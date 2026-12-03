@@ -1,0 +1,22 @@
+Parte 1
+
+Análisis técnico sobre código base
+
+1. Polimorfismo (PowerUp y ContenedorPowerUps)
+
+En la clase abstracta PowerUp viene declarado el método abstracto aplicarA(Nave nave) y cada hija lo implementa a su modo, por ejemplo EstrellaVida llama a nave.ganarVida() y CajaAmetralladora llama a nave.equiparAmetralladora(...).
+
+Como ContenedorPowerUps<T extends PowerUp> tiene esa restricción de que T hereda de PowerUp, Java ya sabe que todo lo que guardes en la lista es un PowerUp, y por eso se puede llamar aplicarA sin hacer cast. Entonces en recolectarColisiones(Nave), cuando choca la nave con el item usando Collision.overlaps, nada más manda llamar item.aplicarA(nave) y en tiempo de ejecución Java sabe cuál método correr según el objeto real que sea (a esto se le llama polimorfismo por sobreescritura o enlace dinámico), sin tener que estar poniendo instanceof o varios if/else.
+
+Si mañana agregáramos un tercer tipo de power-up no hay que moverle nada a ContenedorPowerUps, se quedaría igual. Solo se crearía la clase nueva que herede de PowerUp y se implementaría su aplicarA(nave), y si queremos que aparezca en el juego se agrega en GeneradorPowerUps (como se hizo con EscudoExtra). Esto cumple el principio abierto/cerrado: el contenedor está abierto a extensión pero cerrado a modificación.
+
+2. Concurrencia y monitor sincronizado (BuzonEspacial)
+
+extraerPendientes() hace una copia con new ArrayList<>(pendientes) antes de pendientes.clear() por dos cosas: primero porque si regresara directamente la lista pendientes y luego le hiciera clear(), se vaciaría la misma lista antes de que el hilo del juego alcanzara a leer los items y se perderían. Y segundo para que el hilo principal (AsteroidsGame.update()) pueda recorrer su propia copia tranquilo sin que el hilo de GeneradorPowerUps la esté modificando al mismo tiempo.
+
+Si le quitáramos synchronized a depositar y extraerPendientes habría una condición de carrera porque los dos hilos están tocando la misma lista pendientes y el contador totalDepositados al mismo tiempo. Con synchronized los dos métodos usan el mismo monitor (this), así que solo un hilo a la vez puede entrar a uno de ellos. Sin eso pasaría esto:
+
+Se pueden perder power-ups, por ejemplo si el hilo generador mete un item justo entre que se saca la copia y se hace pendientes.clear(), ese item se borra sin usarse.
+ArrayList no es thread-safe, entonces si dos hilos hacen add a la vez se pueden pisar el índice y perder elementos, quedar null en la lista o salir ArrayIndexOutOfBoundsException.
+totalDepositados++ no es una operación atómica (leer, sumar y escribir), entonces con varios hilos se pierden incrementos y el conteo queda mal. Justo eso es lo que revisa el Paso 4 del test: con 4 hilos depositando 250 items cada uno el total debe dar 1000, y sin synchronized daría menos.
+Además totalDepositados() también es synchronized, lo que garantiza que el hilo que lo lee vea el valor actualizado.
