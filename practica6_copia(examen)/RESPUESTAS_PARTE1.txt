@@ -1,0 +1,33 @@
+1. Identidad de objetos (equals y hashCode)
+
+Contrato: 
+Si a.equals(b) es true, ambos deben devolver el mismo hashCode() (consistencia)
+A la inversa se permiten colisiones, y el hash debe ser estable mientras no 
+cambien los atributos comparados.
+
+Código base: Piloto 
+implementa ambos métodos usando solo el callsign normalizado (ignorando nombre).
+RegistroPuntuacion, al ser record, los genera automáticamente con todos sus campos.
+
+Error en HashSet<Piloto> 
+sin hashCode(): Heredaría Object.hashCode() (único por instancia en memoria). 
+Como HashSet busca primero la cubeta mediante el hash antes de invocar equals(), dos 
+pilotos con igual callsign caerían en cubetas distintas: se guardarían duplicados 
+lógicos y contains() o remove() fallarían devolviendo false.
+
+
+  2. Orden natural vs. alternativo (Comparable y Comparator)
+
+Diferencia conceptual:
+
+Comparable (compareTo) define el orden natural e intrínseco de RegistroPuntuacion 
+(puntos descendente, desempate alfabético por callsign),aplicado por defecto en 
+TablaRanking.registrar(). Los Comparator (POR_CALLSIGN, POR_ASTEROIDES_DESTRUIDOS y
+soloPuntos en buscarPorPuntos) son criterios externos para generar vistas alternativas
+(ordenando copias en ordenadosPor()) sin alterar el orden interno.
+
+Integer.compare() vs. resta: 
+ 
+Evita el desbordamiento entero (integer overflow) en int de 32 bits, el cual invierte
+el signo y rompe la antisimetría y transitividad requeridas por sort() y binarySearch()
+Además, expresa claramente una comparación descendente retornando -1, 0 o 1.
