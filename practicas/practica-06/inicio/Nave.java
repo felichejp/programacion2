@@ -177,7 +177,10 @@ public final class Nave extends EntidadMovil {
     
 
     public void ganarVida() {
-        this.vidas += 1;
+        if (this.vidas < 5) {
+            this.vidas += 1;
+
+        }
     }
 
 

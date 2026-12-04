@@ -1,0 +1,3 @@
+vidasIniciales=4
+asteroidesIniciales=4
+municionAmetralladora=120

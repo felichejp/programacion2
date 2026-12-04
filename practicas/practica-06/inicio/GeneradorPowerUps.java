@@ -1,18 +1,20 @@
 package inicio;
 
 import gamelab.graphics.GameImage;
+import java.util.Random;
 
 /**
  * Hilo productor que genera periódicamente EstrellaVida y CajaAmetralladora en BuzonEspacial.
- */
+*/
 public final class GeneradorPowerUps implements Runnable {
-
+    
     private final BuzonEspacial buzon;
     private final GameImage spriteEstrella;
     private final GameImage spriteArmaEspecial;
     private final long intervaloMs;
     private volatile boolean activo = true;
     private int contador;
+    private final Random random = new Random();
 
     public GeneradorPowerUps(BuzonEspacial buzon, GameImage spriteEstrella,
                              GameImage spriteArmaEspecial, long intervaloMs) {
@@ -28,7 +30,21 @@ public final class GeneradorPowerUps implements Runnable {
 
     @Override
     public void run() {
-        // TODO (Paso 5): Mientras activo sea true, dormir intervaloMs,
-        // alternar entre EstrellaVida y CajaAmetralladora y depositarlos en buzon.
+        contador = 0;
+        while (activo) {
+            double x = random.nextFloat() *EntidadMovil.ALTO;
+            double y = random.nextFloat() * EntidadMovil.ANCHO;
+            PowerUp p = (contador % 2 == 0)
+                    ? new EstrellaVida(x, y, spriteEstrella)
+                    : new CajaAmetralladora(x, y, spriteArmaEspecial);
+            buzon.depositar(p);
+            contador++;
+            try {
+                Thread.sleep(intervaloMs);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
     }
 }

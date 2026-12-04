@@ -16,6 +16,10 @@ public final class FormateadorMarcador {
             int puntos,
             double precisionPorcentaje) {
         // TODO (Paso 3): Usa String.format(locale, "PILOTO %s | PUNTOS %,d | PRECISION %.1f%%", ...).
-        return "";
+
+            Locale loc = (locale != null) ? locale : Locale.US;
+
+
+        return String.format(loc, "PILOTO %s | PUNTOS %,d | PRECISION %.1f%%", callsign, puntos, precisionPorcentaje);
     }
 }

@@ -6,7 +6,7 @@ package inicio;
  */
 public enum TamanoAsteroide {
     GRANDE(36.0, 4.0, 20, new double[]{45.0, 0.0, -45.0}),
-    MEDIANO(22.0, 2.0, 50, new double[]{15.0, -15.0}),
+    MEDIANO(22.0, 2.0, 50, new double[]{15.0}),
     PEQUENO(12.0, 1.0, 100, new double[]{});
 
     private final double radio;

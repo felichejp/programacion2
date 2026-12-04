@@ -66,11 +66,18 @@ public final class InitTestPractica06 {
              *     callsign == "HAL-99", puntos == 12500 y asteroidesDestruidos == 42.
              * - Opcional: verifica con try/catch que una línea inválida (o null) lance IllegalArgumentException.
              */
+            // Reemplaza verificando que reg != null y que callsign(), puntos() y asteroidesDestruidos() coincidan con lo esperado
             RegistroPuntuacion reg = ValidadorPiloto.parsearLineaSegura("HAL-99 ; 12500 ; 42");
-            if (1 == 1 // Reemplaza verificando que reg != null y que callsign(), puntos() y asteroidesDestruidos() coincidan con lo esperado
-                    ) {
+            if (reg == null
+                    || !"HAL-99".equals(reg.callsign())
+                    || reg.puntos() != 12500
+                    || reg.asteroidesDestruidos() != 42) {
                 throw new AssertionError("Grupos de captura regex fallaron al parsear 'HAL-99 ; 12500 ; 42' | obtenido: " + reg);
             }
+
+            // if(reg.callsign() == "HAL-99" && reg.puntos() == 12500 && reg.asteroidesDestruidos() == 42) {
+            //     System.out.println("OK");
+            // }
         })) {
             verdes6++;
         }
@@ -84,7 +91,11 @@ public final class InitTestPractica06 {
              *   o compara el formato con otro Locale como Locale.GERMANY.
              */
             String us = FormateadorMarcador.formatearResumen(Locale.US, "HAL-99", 12500, 87.5);
-            if (1 == 1 // Reemplaza verificando que el resumen contenga los elementos formateados esperados para Locale.US
+            // Reemplaza verificando que el resumen contenga los elementos formateados esperados para Locale.US
+            if (us == null
+                || !us.contains("HAL-99")
+                || !us.contains("12,500")
+                || !us.contains("87.5%") 
                     ) {
                 throw new AssertionError("Formato Locale.US inesperado | obtenido: '" + us + "'");
             }
@@ -94,8 +105,8 @@ public final class InitTestPractica06 {
 
         // --- Parte B: Hilos (Runnable) y Sincronización (synchronized) (Sesiones 25 y 26) ---
 
-        GameImage imgEstrella = Images.load("/sprites/estrella.png");
-        GameImage imgArma = Images.load("/sprites/arma-especial.png");
+        GameImage imgEstrella = Images.load("/resources/sprites/estrella.png");
+        GameImage imgArma = Images.load("/resources/sprites/arma-especial.png");
 
         if (ejecutarPaso("Paso 4: BuzonEspacial.depositar y extraerPendientes (1000 items en 4 hilos)", () -> {
             /*
@@ -128,13 +139,12 @@ public final class InitTestPractica06 {
             }
             consumidos += buzon.extraerPendientes().size();
 
-            if (1 == 1 // Reemplaza comprobando que totalDepositados() y consumidos sean exactamente 1000
-                    ) {
+            if (buzon.totalDepositados() != hilos * itemsPorHilo
+                    || consumidos != hilos * itemsPorHilo) {
                 throw new AssertionError("Esperados 1000 depositados y 1000 consumidos | depositados="
                         + buzon.totalDepositados() + ", consumidos=" + consumidos);
             }
-            if (1 == 1 // Reemplaza comprobando que una segunda llamada a buzon.extraerPendientes() esté vacía
-                    ) {
+            if (!buzon.extraerPendientes().isEmpty()) {
                 throw new AssertionError("El buzón debía quedar vacío tras extraerPendientes()");
             }
         })) {
@@ -157,8 +167,7 @@ public final class InitTestPractica06 {
             generador.detener();
             hiloGen.join(500L);
             List<PowerUp> generados = buzon2.extraerPendientes();
-            if (1 == 1 // Reemplaza comprobando que generados no esté vacía (y opcionalmente que !hiloGen.isAlive())
-                    ) {
+            if (generados.isEmpty() || hiloGen.isAlive()) {
                 throw new AssertionError("GeneradorPowerUps debía depositar al menos un PowerUp | generados=" + generados.size());
             }
         })) {

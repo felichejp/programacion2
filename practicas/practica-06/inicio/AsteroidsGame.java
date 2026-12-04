@@ -49,20 +49,20 @@ public final class AsteroidsGame extends Game {
 
     @Override
     public void start() {
-        fondo = cargador.cargarDecorativo("/sprites/fondo.png");
-        GameImage spriteNave = cargador.cargarEsencial("/sprites/nave.png", "nave");
-        spriteDisparo = cargador.cargarEsencial("/sprites/disparo.png", "disparo");
+        fondo = cargador.cargarDecorativo("/resources/sprites/fondo.png");
+        GameImage spriteNave = cargador.cargarEsencial("/resources/sprites/nave.png", "nave");
+        spriteDisparo = cargador.cargarEsencial("/resources/sprites/disparo.png", "disparo");
         spriteDisparoAmetralladora = cargador.cargarEsencial(
-                "/sprites/disparo-ametralladora.png", "disparo ametralladora");
-        spriteEstrella = cargador.cargarEsencial("/sprites/estrella.png", "estrella");
-        spriteArmaEspecial = cargador.cargarEsencial("/sprites/arma-especial.png", "arma especial");
+                "/resources/sprites/disparo-ametralladora.png", "disparo ametralladora");
+        spriteEstrella = cargador.cargarEsencial("/resources/sprites/estrella.png", "estrella");
+        spriteArmaEspecial = cargador.cargarEsencial("/resources/sprites/arma-especial.png", "arma especial");
 
         spritesAsteroide.put(TamanoAsteroide.GRANDE,
-                cargador.cargarEsencial("/sprites/asteroide-grande.png", "asteroide grande"));
+                cargador.cargarEsencial("/resources/sprites/asteroide-grande.png", "asteroide grande"));
         spritesAsteroide.put(TamanoAsteroide.MEDIANO,
-                cargador.cargarEsencial("/sprites/asteroide-mediano.png", "asteroide mediano"));
+                cargador.cargarEsencial("/resources/sprites/asteroide-mediano.png", "asteroide mediano"));
         spritesAsteroide.put(TamanoAsteroide.PEQUENO,
-                cargador.cargarEsencial("/sprites/asteroide-pequeno.png", "asteroide pequeno"));
+                cargador.cargarEsencial("/resources/sprites/asteroide-pequeno.png", "asteroide pequeno"));
 
         ranking.registrar(new RegistroPuntuacion("ACE-01", 600, 12));
         ranking.registrar(new RegistroPuntuacion("NEO-02", 350, 7));
@@ -73,6 +73,10 @@ public final class AsteroidsGame extends Game {
 
         // TODO (Integración - Paso 6): Instanciar GeneradorPowerUps(buzon, spriteEstrella, spriteArmaEspecial, 4000L)
         // y arrancarlo en un Thread daemon (setDaemon(true) + start()).
+        GeneradorPowerUps generador = new GeneradorPowerUps(buzon, spriteEstrella, spriteArmaEspecial, 4000L);
+        hiloGenerador = new Thread(generador);
+        hiloGenerador.setDaemon(true);
+        hiloGenerador.start();
     }
 
     private void iniciarOleada(int numeroOleada) {
