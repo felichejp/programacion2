@@ -1,0 +1,22 @@
+Coloca aquí tus sprites en formato .png con estos nombres exactos:
+
+Personaje e ítems:
+- pato.png
+- moneda.png
+- botiquin.png
+
+Autos (2 diseños por nivel):
+- auto_dia_1.png
+- auto_dia_2.png
+- auto_tarde_1.png
+- auto_tarde_2.png
+- auto_noche_1.png
+- auto_noche_2.png
+
+Fondos (800x600 recomendado):
+- fondo_dia.png
+- fondo_tarde.png
+- fondo_noche.png
+- fondo_estanque.png
+
+Si alguno falta todavía, el juego usará figuras/colores de respaldo para que puedas probar igual.
