@@ -1,0 +1,31 @@
+JUEGO: Supervivencia Zombie (juego_zombies)
+Motor / Lenguaje: Java + gamelab-1.0.0.jar
+
+1. Funcionamiento general:
+Es un juego de supervivencia en arena top-down (800x600) dividido por muros que forman calles/obstáculos.
+El jugador inicia en el centro con 3 vidas y debe sobrevivir a oleadas progresivas de zombies mientras
+recoge objetos especiales (botiquin y municion de rafaga) y suma puntos por cada baja (25 puntos).
+
+2. Clases principales (paquete juegozombies):
+- EntidadMovil: clase base con posicion (x, y), velocidad (vx, vy) y metodo avanzar().
+- Jugador: controla movimiento, rotacion, disparos con enfriamiento/rafaga, vidas e invulnerabilidad temporal.
+- Zombie: calcula el vector hacia la posicion actual del jugador en cada tick, ajusta su angulo y avanza.
+- Bala: proyectil que avanza segun su angulo y se elimina al salir de pantalla, chocar con un muro o impactar un zombie.
+- Muro: rectangulo con colision circulo-rectangulo y deslizamiento para evitar atravesarlo.
+- ObjetoEspecial: otorga vida extra o rafaga de disparos por tiempo limitado.
+- EstadoJuego y GestorPersistenciaEstado: guardan y cargan el estado de la partida en archivo.
+- RegistroRecordZombie y GestorRankingZombies: registran y consultan el top de puntajes, omitiendo lineas corruptas.
+- PruebasJuegoZombies: suite de 35 pruebas unitarias automatizadas para verificar las reglas del juego.
+- JuegoZombies: coordina el ciclo principal (start, update y draw), HUD, pausa, guardado/carga y Game Over.
+
+3. Controles:
+- WASD o Flechas: moverse y orientarse.
+- Espacio: disparar.
+- P: pausar / reanudar.
+- G: guardar partida.
+- C: cargar partida.
+- R o Enter (en Game Over): reiniciar.
+- Esc: salir del juego.
+
+4. Captura incluida:
+- Captura de pantalla (307).png muestra el juego en ejecucion.

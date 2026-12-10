@@ -1,0 +1,6 @@
+
+# Compilados y archivos generados en ejecucion
+**/out/
+**/*.class
+**/estado_zombie.csv
+**/ranking_zombies.csv
