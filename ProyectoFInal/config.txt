@@ -43,13 +43,13 @@ consumibles_max=3
  
 # --- Oleadas de enemigos (tamano, posicion y movimiento aleatorios) ---
 # tiempo_oleada: cada cuantos segundos llega una oleada. 1 a 60 (5)
-tiempo_oleada=2
+tiempo_oleada=1
 # oleada_min: minimo de enemigos por oleada. 1 a 20 (2)
-oleada_min=5
+oleada_min=10
 # oleada_max: maximo de enemigos por oleada. oleada_min a 20 (4)
-oleada_max=10
+oleada_max=20
 # enemigos_max: maximo de enemigos en el mapa al mismo tiempo. 1 a 200 (25)
-enemigos_max=100
+enemigos_max=200
 # prob_enemigo_movil: probabilidad de que un enemigo se mueva, 0 a 1 (0.75)
-prob_enemigo_movil=0.75
+prob_enemigo_movil=0
  

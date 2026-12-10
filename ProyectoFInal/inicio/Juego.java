@@ -49,7 +49,7 @@ public final class Juego extends Game {
     @Override
     public void start() {
         fondo = cargar.cargarDecorativo("/sprites/fondo.png");
-        playerImg = cargar.cargarEsencial("/sprites/player2.png","player");
+        playerImg = cargar.cargarEsencial("/sprites/balonT.png","player");
 
         spritesEnemy.put(Tamanos.PEQUENO,cargar.cargarEsencial("/sprites/enemigo_pequeno.png","player"));
         spritesEnemy.put(Tamanos.MEDIANO,cargar.cargarEsencial("/sprites/enemigo_mediano.png","player"));
@@ -160,3 +160,18 @@ public final class Juego extends Game {
         new Juego().run();
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
