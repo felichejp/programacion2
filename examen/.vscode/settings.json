@@ -1,0 +1,10 @@
+{
+    "java.project.sourcePaths": [
+        "."
+    ],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "../lib/gamelab-1.0.1.jar"
+    ],
+    "java.configuration.updateBuildConfiguration": "automatic"
+}
