@@ -1,0 +1,25 @@
+@startuml casos_uso
+left to right direction
+actor Jugador
+rectangle "Tetris Mano" {
+  usecase "Elegir mano\n(izq / der / cualquiera)" as UC1
+  usecase "Jugar con gestos\n(mover, pinza, puno, bajar)" as UC2
+  usecase "Jugar con teclado" as UC3
+  usecase "Guardar pieza (hold)" as UC4
+  usecase "Pausar / reanudar" as UC5
+  usecase "Guardar partida" as UC6
+  usecase "Continuar partida guardada" as UC7
+  usecase "Ver mejores puntajes" as UC8
+  usecase "Registrar puntaje en CSV" as UC9
+}
+Jugador --> UC1
+Jugador --> UC2
+Jugador --> UC3
+Jugador --> UC4
+Jugador --> UC5
+Jugador --> UC6
+Jugador --> UC7
+Jugador --> UC8
+UC6 .> UC5 : <<include>>
+UC2 .> UC9 : <<extend>>\n(al perder)
+@enduml

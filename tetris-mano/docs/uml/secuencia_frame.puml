@@ -1,0 +1,27 @@
+@startuml secuencia_frame
+' Un frame de juego (60 por segundo)
+participant "hand_tracker.py" as Py
+participant "HandInput\n(hilo UDP)" as HI
+participant "GameLab\n(bucle fijo)" as GL
+participant TetrisMano as TM
+participant GameController as GC
+participant GestureFilter as GF
+participant TetrisEngine as TE
+participant Renderer as R
+
+Py -> HI : UDP "R 1 x0 y0 ... x20 y20"
+HI -> HI : HandPacketParser.parse()\n(guarda HandFrame volatile)
+GL -> TM : update()
+TM -> GC : update(GameLabControls)
+GC -> HI : hand(side)
+GC -> GF : update(hand)
+GF --> GC : pressed(PINCH)? pressed(FIST)?
+alt PLAYING
+  GC -> TE : move(dir) / rotate() / hold() / hardDrop()
+  GC -> TE : tick(softDrop)
+  TE -> TE : gravedad, bloqueo, lineas
+end
+GL -> TM : draw(canvas)
+TM -> R : draw(canvas)
+R -> TE : board(), current(), ghost(), next(i)...
+@enduml

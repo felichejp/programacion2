@@ -1,0 +1,20 @@
+digraph estados {
+  graph [rankdir=LR, fontname="Helvetica", label="Tetris Mano - Diagrama de estados (GameState)", labelloc=t, fontsize=16, nodesep=0.6];
+  node [shape=box, style="rounded,filled", fillcolor="#E8F6F3", fontname="Helvetica", fontsize=12];
+  edge [fontname="Helvetica", fontsize=9];
+  ini [shape=circle, label="", width=0.25, style=filled, fillcolor=black];
+  fin [shape=doublecircle, label="", width=0.2, style=filled, fillcolor=black];
+  ini -> MENU;
+  MENU -> PLAYING [label="ENTER / pinza 0,5 s\n(nueva partida)"];
+  MENU -> PAUSED [label="C: continuar\npartida guardada"];
+  MENU -> fin [label="ESC"];
+  PLAYING -> PAUSED [label="P / sin mano 1 s"];
+  PAUSED -> PLAYING [label="P / ENTER / pinza /\nvuelve la mano"];
+  PAUSED -> MENU [label="G: guardar partida\n/ ESC"];
+  PLAYING -> CLEARING [label="lineas completas"];
+  CLEARING -> PLAYING [label="20 frames"];
+  PLAYING -> GAME_OVER [label="la pieza no cabe\n(registra en CSV)"];
+  PLAYING -> MENU [label="ESC"];
+  GAME_OVER -> PLAYING [label="ENTER / pinza"];
+  GAME_OVER -> MENU [label="ESC"];
+}

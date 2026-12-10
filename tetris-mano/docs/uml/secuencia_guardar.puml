@@ -1,0 +1,29 @@
+@startuml secuencia_guardar
+' Guardar una partida en pausa y continuarla mas tarde
+actor Jugador
+participant GameController as GC
+participant TetrisEngine as TE
+participant FileSaveGameRepository as FS
+database "partida.sav" as F
+
+== Guardar ==
+Jugador -> GC : P (pausa)
+GC -> TE : pause(false)
+Jugador -> GC : G
+GC -> TE : snapshot()
+TE --> GC : GameSnapshot
+GC -> FS : save(snapshot)
+FS -> F : escribir (tmp + rename atomico)
+GC -> TE : toMenu()
+GC --> Jugador : "Partida guardada"
+
+== Continuar (otro dia) ==
+Jugador -> GC : C en el menu
+GC -> FS : load()
+FS -> F : leer
+FS --> GC : Optional<GameSnapshot>
+GC -> TE : restore(snapshot)  (queda en PAUSED)
+GC -> FS : delete()
+Jugador -> GC : P / pinza
+GC -> TE : resume()
+@enduml

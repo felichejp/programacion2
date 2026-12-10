@@ -1,0 +1,177 @@
+@startuml clases
+' Diagrama de clases de Tetris Mano 2.0 (PlantUML)
+' Generar:  plantuml docs/uml/*.puml   (o pegar en https://www.plantuml.com/plantuml)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package tetrismano.model {
+  enum Tetromino { I; O; T; S; Z; J; L
+    +cells(): int[][]
+    +colorIndex(): int
+    +rotates(): boolean }
+  class Piece <<inmutable>> {
+    -type: Tetromino
+    -cells: int[][]
+    -x: int
+    -y: int
+    +{static} spawn(t, cols): Piece
+    +moved(dx, dy): Piece
+    +rotatedClockwise(): Piece
+    +absoluteCells(): int[][]
+    +sameShape(p): boolean }
+  class Board {
+    -grid: int[][]
+    +collides(p): boolean
+    +place(p)
+    +fullRows(): List<Integer>
+    +clearRows(rows)
+    +toArray() / load(cells) }
+  class PieceBag {
+    -queue: List<Tetromino>
+    +next(): Tetromino
+    +peek(i): Tetromino
+    +snapshot() / restore(list)
+    +{static} fixed(seq...): PieceBag }
+  class Scoring <<utilidad>> {
+    +{static} pointsForLines(n, level)
+    +{static} levelForLines(lines)
+    +{static} gravityFrames(level)
+    +{static} clearLabel(n) }
+  enum GameState { MENU; PLAYING; PAUSED; CLEARING; GAME_OVER }
+  record GameSnapshot <<inmutable>> {
+    board, piece, cells, x, y,
+    held, canHold, score, lines, queue }
+  interface ScoreKeeper <<puerto>> {
+    +best(): int
+    +submit(name, score, lines, level): int }
+  class TetrisEngine {
+    +newGame()
+    +move(dx): boolean
+    +rotate(): boolean
+    +hardDrop()
+    +hold(): boolean
+    +tick(softDrop)
+    +pause(auto) / resume() / toMenu()
+    +snapshot(): GameSnapshot
+    +restore(s: GameSnapshot)
+    +ghost(): Piece }
+}
+
+package tetrismano.input {
+  enum Side { LEFT; RIGHT }
+  enum Gesture { NONE; PINCH; FIST }
+  record Hand <<inmutable>> { side; gesture; pts[42]; time
+    +palmX() / palmY() }
+  record HandFrame { left; right }
+  class HandPacketParser <<utilidad>> { +{static} parse(msg, time): HandFrame }
+  interface HandSource <<puerto>> {
+    +hand(side): Hand
+    +trackerAlive(): boolean
+    +trackerSeen(): boolean
+    +error(): String }
+  class HandInput { +listen(port)
+    +accept(msg) }
+  class TrackerLauncher <<utilidad>> { +{static} launch(...)
+    +{static} pythonCandidates(env, dir) }
+  class GestureFilter { +update(hand)
+    +pressed(g): boolean
+    +stable(): Gesture
+    +smoothX(): double }
+  class HandMapping <<utilidad>> { +{static} ratio(x)
+    +{static} targetColumn(r, cols, w)
+    +{static} isSoftDrop(hand, g) }
+}
+
+package tetrismano.game {
+  enum PlayMode { LEFT; RIGHT; ANY }
+  enum Action { LEFT; RIGHT; ROTATE; DOWN; DROP; HOLD; PAUSE; CONFIRM; BACK; SAVE; CONTINUE; SCORES; ... }
+  interface Controls <<puerto>> { +pressed(a): boolean
+    +down(a): boolean }
+  class MenuSelector { +updatePinch(l, r): Optional<PlayMode> }
+  class ActiveHandSelector { +select(src): Selection }
+  class GameController { +update(keys: Controls)
+    +startGame(mode)
+    +targetColumn(): int }
+}
+
+package tetrismano.persistence {
+  record ScoreEntry { name; score; lines; level; date }
+  class HighScoreTable { +add(e): int
+    +best(): int
+    +qualifies(score): boolean }
+  interface HighScoreRepository { +load(): List<ScoreEntry>
+    +save(list) }
+  class CsvHighScoreRepository
+  class InMemoryHighScoreRepository
+  class HighScores { +submit(...): int
+    +entries()
+    +importLegacy(path) }
+  interface SaveGameRepository { +save(s)
+    +load(): Optional<GameSnapshot>
+    +exists() / delete() }
+  class FileSaveGameRepository
+  class InMemorySaveGameRepository
+}
+
+package tetrismano.config {
+  record AppConfig { port; cameraIndex; camera; preview; scoresFile; saveFile; playerName
+    +{static} parse(args): AppConfig }
+}
+
+package tetrismano.ui {
+  abstract class "gamelab.core.Game" as Game
+  class TetrisMano { +main(args) }
+  class Renderer { +draw(canvas) }
+  class GameLabControls
+  class Palette <<utilidad>>
+}
+
+TetrisEngine *-- Board
+TetrisEngine *-- PieceBag
+TetrisEngine o-- "0..1 actual" Piece
+TetrisEngine --> ScoreKeeper
+TetrisEngine ..> GameSnapshot : crea/lee
+TetrisEngine --> GameState
+Piece --> Tetromino
+PieceBag --> Tetromino
+
+HandInput ..|> HandSource
+HandInput ..> HandPacketParser
+HandPacketParser ..> HandFrame
+HandFrame o-- Hand
+Hand --> Side
+Hand --> Gesture
+TrackerLauncher ..> HandInput : informa errores
+
+GameController --> TetrisEngine
+GameController --> HandSource
+GameController --> SaveGameRepository
+GameController *-- GestureFilter
+GameController *-- ActiveHandSelector
+GameController *-- MenuSelector
+GameController ..> Controls
+GameController ..> HandMapping
+ActiveHandSelector --> PlayMode
+MenuSelector --> PlayMode
+
+HighScores ..|> ScoreKeeper
+HighScores *-- HighScoreTable
+HighScores --> HighScoreRepository
+HighScoreTable o-- ScoreEntry
+CsvHighScoreRepository ..|> HighScoreRepository
+InMemoryHighScoreRepository ..|> HighScoreRepository
+FileSaveGameRepository ..|> SaveGameRepository
+InMemorySaveGameRepository ..|> SaveGameRepository
+SaveGameRepository ..> GameSnapshot
+
+TetrisMano --|> Game
+TetrisMano *-- GameController
+TetrisMano *-- Renderer
+TetrisMano *-- GameLabControls
+TetrisMano ..> AppConfig
+TetrisMano ..> TrackerLauncher
+GameLabControls ..|> Controls
+Renderer --> GameController
+Renderer ..> Palette
+@enduml

@@ -1,0 +1,23 @@
+@startuml componentes
+' Componentes y despliegue: dos procesos en la misma maquina
+node "Proceso Python" {
+  [hand_tracker.py] --> [gestures.py]
+  [hand_tracker.py] --> [MediaPipe HandLandmarker]
+  [hand_tracker.py] --> [OpenCV VideoCapture]
+}
+node "Proceso Java (JVM 21)" {
+  [TetrisMano (ui)] --> [GameController (game)]
+  [GameController (game)] --> [TetrisEngine (model)]
+  [GameController (game)] --> [HandInput (input)]
+  [TetrisEngine (model)] --> [HighScores (persistence)]
+  [GameController (game)] --> [FileSaveGameRepository (persistence)]
+  [TetrisMano (ui)] --> [GameLab 1.0.1]
+}
+[OpenCV VideoCapture] ..> "Camara web"
+[hand_tracker.py] ..> [HandInput (input)] : UDP 127.0.0.1:5005
+[TetrisMano (ui)] ..> [hand_tracker.py] : lanza (ProcessBuilder)
+database "puntajes.csv" as CSV
+database "partida.sav" as SAV
+[HighScores (persistence)] --> CSV
+[FileSaveGameRepository (persistence)] --> SAV
+@enduml

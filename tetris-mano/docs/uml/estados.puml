@@ -1,0 +1,16 @@
+@startuml estados
+' Diagrama de estados del juego (GameState) y acciones que provocan cada transicion
+[*] --> MENU
+MENU --> PLAYING : ENTER / pinza mantenida 0,5 s\n(nueva partida)
+MENU --> PAUSED : C (continuar partida guardada)
+MENU --> [*] : ESC (salir)
+PLAYING --> PAUSED : P / sin mano 1 s (pausa automatica)
+PAUSED --> PLAYING : P / ENTER / pinza / la mano vuelve
+PAUSED --> MENU : G (guardar partida) / ESC
+PLAYING --> CLEARING : pieza fija con lineas completas
+CLEARING --> PLAYING : tras 20 frames (se borran las lineas)
+PLAYING --> GAME_OVER : la nueva pieza no cabe\n(se registra en puntajes.csv)
+PLAYING --> MENU : ESC
+GAME_OVER --> PLAYING : ENTER / pinza
+GAME_OVER --> MENU : ESC
+@enduml

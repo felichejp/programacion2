@@ -1,0 +1,18 @@
+digraph componentes {
+  graph [rankdir=LR, fontname="Helvetica", label="Tetris Mano - Componentes y despliegue", labelloc=t, fontsize=16, compound=true];
+  node [shape=component, style=filled, fillcolor="#FFFFFF", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  cam [shape=box3d, label="Camara web", fillcolor="#FDEBD0"];
+  subgraph cluster_py { label="Proceso Python (.venv)"; style="filled,rounded"; fillcolor="#EBF5FB";
+    tracker [label="hand_tracker.py"]; gest [label="gestures.py"]; mp [label="MediaPipe\nHandLandmarker"]; cv [label="OpenCV"]; }
+  subgraph cluster_java { label="Proceso Java 21"; style="filled,rounded"; fillcolor="#E8F6F3";
+    ui [label="ui: TetrisMano + Renderer"]; game [label="game: GameController"]; model [label="model: TetrisEngine"];
+    input [label="input: HandInput"]; pers [label="persistence:\nHighScores / SaveGame"]; gl [label="GameLab 1.0.1"]; }
+  csv [shape=cylinder, label="puntajes.csv", fillcolor="#F4ECF7"];
+  sav [shape=cylinder, label="partida.sav", fillcolor="#F4ECF7"];
+  cam -> cv; cv -> tracker; tracker -> mp; tracker -> gest;
+  tracker -> input [label="UDP 127.0.0.1:5005", color="#2874A6", fontcolor="#2874A6", penwidth=2];
+  ui -> tracker [label="lanza\n(ProcessBuilder)", style=dashed];
+  ui -> gl; ui -> game; game -> model; game -> input; game -> pers; model -> pers [style=dashed, label="ScoreKeeper"];
+  pers -> csv; pers -> sav;
+}
