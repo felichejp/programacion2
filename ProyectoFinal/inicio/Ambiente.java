@@ -2,7 +2,6 @@ package inicio;
 
 /**
  * Ambientes del juego de pesca. Alternan automáticamente entre DIA y NOCHE
- * cada {@link #SEGUNDOS_POR_CICLO} segundos.
  */
 public enum Ambiente {
 
@@ -28,7 +27,7 @@ public enum Ambiente {
         return rutaFondo;
     }
 
-    /** Devuelve el ambiente contrario (DIA -> NOCHE, NOCHE -> DIA). */
+    /** Devuelve el ambiente contrario */
     public Ambiente siguiente() {
         return this == DIA ? NOCHE : DIA;
     }

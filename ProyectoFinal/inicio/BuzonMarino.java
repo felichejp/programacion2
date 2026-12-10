@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Monitor sincronizado: el hilo generador deposita aquí lo que entra al mar y el hilo principal
- * del juego lo recoge en cada {@code update()} sin condiciones de carrera.
+ * Monitor sincronizado, el hilo generador deposita aquí lo que entra al mar y el hilo principal
+ * del juego lo recoge sin condiciones de carrera.
  */
 public final class BuzonMarino {
 
@@ -20,7 +20,7 @@ public final class BuzonMarino {
         totalDepositados++;
     }
 
-    /** Devuelve una copia de lo pendiente y deja el buzón vacío. */
+    /** Devuelve una copia de lo pendiente y deja buzón vacío. */
     public synchronized List<ElementoMarino> extraerPendientes() {
         List<ElementoMarino> copia = new ArrayList<>(pendientes);
         pendientes.clear();

@@ -10,9 +10,6 @@ import gamelab.input.Key;
 /**
  * Barca del pescador: se mueve en la superficie con las flechas izquierda/derecha y baja o sube
  * el anzuelo con abajo/arriba. Puede llevar un único elemento marino enganchado.
- *
- * <p>La lógica de movimiento está separada de la lectura del teclado ({@link #mover}) para
- * poder probarla sin abrir ninguna ventana.
  */
 public final class Barca extends EntidadMovil {
 
@@ -23,11 +20,11 @@ public final class Barca extends EntidadMovil {
     public static final double FPS = 60.0;
     public static final int FRAMES_BLOQUEO = (int) (Basura.SEGUNDOS_BLOQUEO * FPS);
 
-    /** Y mínima del anzuelo (en la línea de agua) y máxima (cerca del fondo). */
+    /** Y mínima del anzuelo (en la línea de agua) y máxima cerca del fondo */
     public static final double ANZUELO_Y_MIN = LINEA_AGUA;
     public static final double ANZUELO_Y_MAX = ALTO - 10.0;
 
-    /** Posición de la punta de la caña respecto al centro de la barca (alineada con barca.png). */
+    /** Posición de la punta de la caña respecto al centro de la barca */
     private static final double PUNTA_DX = ANCHO_SPRITE * 0.459;
     private static final double PUNTA_DY = -60.0;
 
@@ -50,8 +47,6 @@ public final class Barca extends EntidadMovil {
     public void fijarInput(Input input) {
         this.input = input;
     }
-
-    // ---------------------------------------------------------------- consultas
 
     public double anzueloX() {
         return x() + PUNTA_DX;
@@ -97,12 +92,8 @@ public final class Barca extends EntidadMovil {
         return framesBloqueo / FPS;
     }
 
-    // ---------------------------------------------------------------- acciones
-
     /**
-     * Mueve la barca y el anzuelo según las teclas indicadas.
-     * Reglas: no se puede bajar el anzuelo si la caña está bloqueada o si ya hay algo enganchado
-     * (hay que subirlo primero).
+     * Mueve la barca y el anzuelo, no se puede bajar el anzuelo si la caña está bloqueada
      */
     public void mover(boolean izquierda, boolean derecha, boolean bajar, boolean subir) {
         if (izquierda != derecha) {
@@ -122,9 +113,7 @@ public final class Barca extends EntidadMovil {
 
     /**
      * Si el anzuelo está libre y toca el elemento, lo engancha.
-     *
-     * @return true si lo enganchó
-     */
+    */
     public boolean intentarEngancharElemento(ElementoMarino elemento) {
         if (enganchado != null || elemento == null || elemento.estaEnganchado()) {
             return false;
@@ -139,10 +128,7 @@ public final class Barca extends EntidadMovil {
     }
 
     /**
-     * Si hay algo enganchado y el anzuelo ya llegó a la superficie, lo entrega y libera el anzuelo.
-     * Si era Basura, bloquea la caña {@link Basura#SEGUNDOS_BLOQUEO} segundos.
-     *
-     * @return el elemento recogido, o null si todavía no hay nada que recoger
+     * Si hay algo enganchado y el anzuelo ya llegó a la superficie, lo entrega y libera.
      */
     public ElementoMarino recogerSiLlegoArriba() {
         if (enganchado == null || !anzueloArriba()) {
@@ -156,7 +142,7 @@ public final class Barca extends EntidadMovil {
         return recogido;
     }
 
-    /** Suelta lo enganchado sin recogerlo (por ejemplo al reiniciar). */
+    /** Suelta lo enganchado sin recogerlo (por ej al reiniciar). */
     public void soltar() {
         enganchado = null;
     }

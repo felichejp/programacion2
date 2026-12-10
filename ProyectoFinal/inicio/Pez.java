@@ -3,7 +3,7 @@ package inicio;
 import gamelab.graphics.Color;
 import gamelab.graphics.GameImage;
 
-/** Pez descubrible. Su especie define tamaño, rapidez y profundidad */
+/** Pez descubrible, se define tamaño, rapidez y profundidad */
 public final class Pez extends ElementoMarino {
 
     private final TipoPez tipo;

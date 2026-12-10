@@ -13,8 +13,7 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * Juego de pesca: entra directo a jugar, descubre peces con tu caña, evita la basura y
- * sobrevive a los peligros que jalan la caña.
+ * Juego de pesca, descubre peces con tu caña, evita la basura y sobrevive a los peligros que jalan la caña.
  */
 public final class PescaGame extends Game {
 

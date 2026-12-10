@@ -6,14 +6,12 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Hilo productor: cada cierto tiempo suelta un pez, basura o peligro por un borde del mar y lo
- * deja en el {@link BuzonMarino}. Usa bolsas barajadas para que aparezcan todas las especies
- * y todos los peligros de manera variada sin largas rachas repetidas.
+ * Hilo productor, cada cierto tiempo suelta un pez, basura o peligro por un borde del mar.
  */
 public final class GeneradorMarino implements Runnable {
 
     public static final long INTERVALO_POR_DEFECTO_MS = 1200L;
-    /** Probabilidades acumuladas: 58% descubribles, 15% basura, 27% peligros. */
+    /** Probabilidades: 58% descubribles, 15% basura, 27% peligros. */
     public static final double PROB_PEZ = 0.58;
     public static final double PROB_BASURA = 0.73;
     public static final double Y_MIN_BASURA = 330.0;
@@ -60,7 +58,7 @@ public final class GeneradorMarino implements Runnable {
         return bolsaPeligros.remove(bolsaPeligros.size() - 1);
     }
 
-    /** Crea un pez/hallazgo variado justo en el borde de entrada. */
+    /** Crea un pez en el borde de entrada. */
     public Pez crearPez() {
         boolean haciaDerecha = azar.nextBoolean();
         TipoPez tipo = siguienteTipoPez();
@@ -69,7 +67,7 @@ public final class GeneradorMarino implements Runnable {
         return new Pez(tipo, x, y, haciaDerecha, sprites.pez(tipo));
     }
 
-    /** Crea un elemento aleatorio justo fuera de la pantalla, nadando hacia adentro. */
+    /** Crea un elemento aleatorio fuera de la pantalla, nadando hacia adentro. */
     public ElementoMarino crearElemento() {
         boolean haciaDerecha = azar.nextBoolean();
         double suerte = azar.nextDouble();

@@ -8,8 +8,7 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * 30 pruebas en Java puro (sin JUnit) del juego de pesca.
- * Cada prueba imprime [VERDE] o [ROJO]; si alguna falla termina con código 1.
+ * 30 pruebas en Java
  */
 public final class TestPesca {
 

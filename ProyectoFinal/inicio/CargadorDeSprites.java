@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Carga todos los sprites PNG del juego recorriendo los {@code enum} de ambientes, peces,
- * basuras y peligros. Si falta alguno devuelve {@code null} y lo registra en {@link #rutasFaltantes()}.
+ * Carga todos los sprites PNG del juego, ambientes, peces, basuras y peligros. 
+ * Si falta alguno lo registra rutasFaltantes()}.
  */
 public final class CargadorDeSprites {
 

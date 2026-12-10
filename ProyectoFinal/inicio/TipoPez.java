@@ -1,7 +1,7 @@
 package inicio;
 
 /**
- * Catálogo de peces y hallazgos descubribles en el mar, escalados a tamaños proporcionales.
+ * Catálogo de peces y hallazgos en el mar (con tamaños proporcionales).
  */
 public enum TipoPez {
 
@@ -60,7 +60,7 @@ public enum TipoPez {
         return rutaSprite;
     }
 
-    /** Devuelve una profundidad válida dentro del rango de esta especie (0.0 = min, 1.0 = max). */
+    /** Devuelve una profundidad válida en el rango de la especie (0.0, 1.0). */
     public double calcularProfundidad(double proporcion) {
         double p = Math.max(0.0, Math.min(1.0, proporcion));
         return profundidadMin + p * (profundidadMax - profundidadMin);

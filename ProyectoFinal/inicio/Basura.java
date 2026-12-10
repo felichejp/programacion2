@@ -3,7 +3,7 @@ package inicio;
 import gamelab.graphics.Color;
 import gamelab.graphics.GameImage;
 
-/** Basura marina (bota o lata). Al engancharla hay que subirla y bloquea la caña 5 segundos. */
+/** Basura marina, al engancharla hay que subirla y bloquea la caña 5 segundos. */
 public final class Basura extends ElementoMarino {
 
     public enum Tipo {

@@ -4,8 +4,8 @@ import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Resultado de una partida: nombre, tiempo sobrevivido y peces descubiertos.
- * Se ordena de mejor a peor: más peces descubiertos, luego más tiempo, luego nombre.
+ * Resultado de una partida, nombre, tiempo sobrevivido y peces descubiertos.
+ * Se ordena de mejor a peor, más peces descubiertos, más tiempo, nombre.
  */
 public final class RegistroPesca implements Comparable<RegistroPesca> {
 

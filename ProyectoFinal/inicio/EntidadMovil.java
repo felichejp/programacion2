@@ -4,14 +4,13 @@ import gamelab.core.GameObject;
 import gamelab.geometry.Circle;
 
 /**
- * Base de toda entidad con posición y velocidad constante (barca, anzuelo, peces, etc.).
- * Guarda la posición del CENTRO (x, y) y la velocidad (velocidadX, velocidadY).
+ * Entidad con posición y velocidad constante (barca, anzuelo, peces, etc)
  */
 public abstract class EntidadMovil implements GameObject {
 
     public static final double ANCHO = 800.0;
     public static final double ALTO = 600.0;
-    /** Coordenada Y de la superficie del agua (alineada con los fondos PNG). */
+    /** Coordenada Y de la superficie del agua (alineada con PNG). */
     public static final double LINEA_AGUA = 245.0;
 
     private double x;
@@ -66,7 +65,7 @@ public abstract class EntidadMovil implements GameObject {
         return new Circle(x, y, radio);
     }
 
-    /** Indica si la entidad salió por completo de la pantalla en horizontal. */
+    /** Indica si la entidad salió por completo de la pantalla */
     protected final boolean fueraHorizontal(double radio) {
         return x + radio < 0.0 || x - radio > ANCHO;
     }

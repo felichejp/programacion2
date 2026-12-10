@@ -1,7 +1,7 @@
 package inicio;
 
 /**
- * Criaturas peligrosas o colosales que jalan/cortan la caña al engancharse, terminando la partida.
+ * Criaturas peligrosas que jalan la caña al engancharse, terminando la partida.
  */
 public enum TipoPeligro {
 

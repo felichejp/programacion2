@@ -8,9 +8,6 @@ import gamelab.graphics.GameImage;
 
 /**
  * Cualquier elemento que se desplaza bajo el mar: Pez, Basura o Peligro.
- *
- * <p>Su tamaño visual en pantalla es proporcional a {@link #radio()} manteniendo el aspecto real
- * del PNG, y su {@link #cajaColision()} se ajusta a la silueta dibujada.
  */
 public abstract class ElementoMarino extends EntidadMovil {
 
@@ -60,7 +57,7 @@ public abstract class ElementoMarino extends EntidadMovil {
         return sprite.height() * escala;
     }
 
-    /** Rectángulo de colisión ajustado a las proporciones reales del sprite. */
+    /** Rectángulo de colisión con las proporciones reales del sprite. */
     public final Rectangle cajaColision() {
         if (sprite == null) {
             return new Rectangle(x() - radio, y() - radio, radio * 2.0, radio * 2.0);

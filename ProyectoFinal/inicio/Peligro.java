@@ -17,7 +17,7 @@ public final class Peligro extends ElementoMarino {
         return tipo;
     }
 
-    /** Mensaje de Game Over cuando este peligro jala la caña. */
+    /** Mensaje de Game Over cuando jala la caña. */
     public String mensajeDerrota() {
         return tipo.mensajeDerrota();
     }
