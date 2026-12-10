@@ -1,0 +1,15 @@
+puntos=0
+pausado=true
+gameOver=false
+jugadorX=292.0
+jugadorY=186.0
+jugVx=0.0
+jugVy=4.0
+objetivoX=147.0
+objetivoY=114.00000000000009
+objVx=3.0
+objVy=2.4000000000000004
+enemigoX=304.0
+enemigoY=400.625
+enemVx=2.5
+enemVy=2.125
