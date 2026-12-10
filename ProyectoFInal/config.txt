@@ -1,0 +1,55 @@
+# Configuracion del juego
+# Las lineas que empiezan con # se omiten (son comentarios). Formato:  clave=valor
+# Si quitas una linea, o pones un valor invalido, se usa el valor por defecto (entre parentesis).
+# Cambia los valores y vuelve a abrir el juego.
+ 
+# --- Ventana (pixeles) ---
+# ancho: 400 a 3840 (1520)
+ancho=1520
+# alto: 300 a 2160 (800)
+alto=800
+ 
+# --- Vidas ---
+# vidas_max: 1 a 99 (5)
+vidas_max=5
+# vidas_iniciales: 1 hasta vidas_max (3)
+vidas_iniciales=3
+ 
+# --- Player ---
+# radio_player: 1 a 200 (20)
+radio_player=20
+# velocidad_player: 1 a 50 (10)
+velocidad_player=10
+ 
+# --- Tiempos (segundos enteros) ---
+# tiempo_aparicion: segundos de aviso antes de que un enemigo se active. 1 a 30 (3)
+tiempo_aparicion=3
+# tiempo_escudo: segundos de escudo al empezar y tras cada impacto. 0 a 30 (3), 0 = sin escudo
+tiempo_escudo=3
+ 
+# --- Escudos (se usa uno con la tecla E) ---
+# escudos_max: maximo de escudos guardados. 1 a 99 (5)
+escudos_max=5
+# escudos_iniciales: con cuantos escudos empieza el player. 0 hasta escudos_max (1)
+escudos_iniciales=3
+ 
+# --- Consumibles (V = +1 vida, E = +1 escudo) ---
+# tiempo_consumible: cada cuantos segundos aparece uno nuevo. 1 a 120 (8)
+tiempo_consumible=8
+# duracion_consumible: segundos que dura en el mapa antes de desaparecer. 1 a 60 (6)
+duracion_consumible=6
+# consumibles_max: maximo de consumibles en el mapa al mismo tiempo. 1 a 20 (3)
+consumibles_max=3
+ 
+# --- Oleadas de enemigos (tamano, posicion y movimiento aleatorios) ---
+# tiempo_oleada: cada cuantos segundos llega una oleada. 1 a 60 (5)
+tiempo_oleada=2
+# oleada_min: minimo de enemigos por oleada. 1 a 20 (2)
+oleada_min=5
+# oleada_max: maximo de enemigos por oleada. oleada_min a 20 (4)
+oleada_max=10
+# enemigos_max: maximo de enemigos en el mapa al mismo tiempo. 1 a 200 (25)
+enemigos_max=100
+# prob_enemigo_movil: probabilidad de que un enemigo se mueva, 0 a 1 (0.75)
+prob_enemigo_movil=0.75
+ 
