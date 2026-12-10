@@ -1,0 +1,4 @@
+# Configuración inicial de Breakout Galáctico
+vidasIniciales=3
+columnasIniciales=6
+municionAmetralladora=100
